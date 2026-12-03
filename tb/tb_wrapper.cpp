@@ -80,14 +80,14 @@ int main(int argc, char** argv)
     Verilated::traceEverOn(waves);
     unique_ptr<Vtb> tb(new Vtb); // testbench instance
 
-    unique_ptr<VerilatedFstC> tfp;
+    unique_ptr<VerilatedFstC> waves_fp;
     if (waves)
     {
-        tfp = make_unique<VerilatedFstC>();
-        tb->trace(tfp.get(), 99);
-        tfp->open(waves_path.c_str());
+        waves_fp = make_unique<VerilatedFstC>();
+        tb->trace(waves_fp.get(), 99);
+        waves_fp->open(waves_path.c_str());
 
-        if (!tfp->isOpen())
+        if (!waves_fp->isOpen())
         {
             std::cerr << "Unable to create file for waves: " << waves_path << std::endl;
             return 1;
@@ -101,7 +101,7 @@ int main(int argc, char** argv)
     while (!Verilated::gotFinish())
     {
         if (waves) {
-            tfp->dump(time_stamp);
+            waves_fp->dump(time_stamp);
         }
 
         time_stamp += TIME_STAMP_STEP;
@@ -114,8 +114,8 @@ int main(int argc, char** argv)
 
     if (waves)
     {
-        tfp->dump(time_stamp);
-        tfp->close();
+        waves_fp->dump(time_stamp);
+        waves_fp->close();
     }
 
     std::cout << "[SIM_END]" << std::endl;
