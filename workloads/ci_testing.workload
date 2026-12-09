@@ -29,6 +29,7 @@ build_tests              build_test TEST_GROUP=simple_libc TEST_NAME=line_parser
 build_tests              build_test TEST_GROUP=simple_libc TEST_NAME=linked_list
 build_tests              build_test TEST_GROUP=simple_libc TEST_NAME=side_angle_side
 build_tests              build_test TEST_GROUP=simple_libc TEST_NAME=stdin_test
+build_tests              build_test TEST_GROUP=simple_libc TEST_NAME=stdin_to_stdout
 simple_asm               sim TEST_GROUP=simple_asm TEST_NAME=all_inst X_VAL=0
 simple_asm               sim TEST_GROUP=simple_asm TEST_NAME=all_inst X_VAL=1
 simple_asm               sim TEST_GROUP=simple_asm TEST_NAME=all_inst X_VAL=2 SEED=2
@@ -437,6 +438,14 @@ simple_libc              sim TEST_GROUP=simple_libc TEST_NAME=stdin_test X_VAL=2
 simple_libc              sim TEST_GROUP=simple_libc TEST_NAME=stdin_test X_VAL=2 SEED=7
 simple_libc              sim TEST_GROUP=simple_libc TEST_NAME=stdin_test X_VAL=2 SEED=11
 simple_libc              sim TEST_GROUP=simple_libc TEST_NAME=stdin_test X_VAL=2 SEED=42
+simple_libc              sim TEST_GROUP=simple_libc TEST_NAME=stdin_to_stdout X_VAL=0
+simple_libc              sim TEST_GROUP=simple_libc TEST_NAME=stdin_to_stdout X_VAL=1
+simple_libc              sim TEST_GROUP=simple_libc TEST_NAME=stdin_to_stdout X_VAL=2 SEED=2
+simple_libc              sim TEST_GROUP=simple_libc TEST_NAME=stdin_to_stdout X_VAL=2 SEED=3
+simple_libc              sim TEST_GROUP=simple_libc TEST_NAME=stdin_to_stdout X_VAL=2 SEED=5
+simple_libc              sim TEST_GROUP=simple_libc TEST_NAME=stdin_to_stdout X_VAL=2 SEED=7
+simple_libc              sim TEST_GROUP=simple_libc TEST_NAME=stdin_to_stdout X_VAL=2 SEED=11
+simple_libc              sim TEST_GROUP=simple_libc TEST_NAME=stdin_to_stdout X_VAL=2 SEED=42
 simple_libc_with_asserts sim TEST_GROUP=simple_libc TEST_NAME=hello_world ASSERTS=1 X_VAL=0
 simple_libc_with_asserts sim TEST_GROUP=simple_libc TEST_NAME=hello_world ASSERTS=1 X_VAL=1
 simple_libc_with_asserts sim TEST_GROUP=simple_libc TEST_NAME=hello_world ASSERTS=1 X_VAL=2 SEED=2
@@ -477,3 +486,11 @@ simple_libc_with_asserts sim TEST_GROUP=simple_libc TEST_NAME=stdin_test ASSERTS
 simple_libc_with_asserts sim TEST_GROUP=simple_libc TEST_NAME=stdin_test ASSERTS=1 X_VAL=2 SEED=7
 simple_libc_with_asserts sim TEST_GROUP=simple_libc TEST_NAME=stdin_test ASSERTS=1 X_VAL=2 SEED=11
 simple_libc_with_asserts sim TEST_GROUP=simple_libc TEST_NAME=stdin_test ASSERTS=1 X_VAL=2 SEED=42
+simple_libc_with_asserts sim TEST_GROUP=simple_libc TEST_NAME=stdin_to_stdout ASSERTS=1 X_VAL=0
+simple_libc_with_asserts sim TEST_GROUP=simple_libc TEST_NAME=stdin_to_stdout ASSERTS=1 X_VAL=1
+simple_libc_with_asserts sim TEST_GROUP=simple_libc TEST_NAME=stdin_to_stdout ASSERTS=1 X_VAL=2 SEED=2
+simple_libc_with_asserts sim TEST_GROUP=simple_libc TEST_NAME=stdin_to_stdout ASSERTS=1 X_VAL=2 SEED=3
+simple_libc_with_asserts sim TEST_GROUP=simple_libc TEST_NAME=stdin_to_stdout ASSERTS=1 X_VAL=2 SEED=5
+simple_libc_with_asserts sim TEST_GROUP=simple_libc TEST_NAME=stdin_to_stdout ASSERTS=1 X_VAL=2 SEED=7
+simple_libc_with_asserts sim TEST_GROUP=simple_libc TEST_NAME=stdin_to_stdout ASSERTS=1 X_VAL=2 SEED=11
+simple_libc_with_asserts sim TEST_GROUP=simple_libc TEST_NAME=stdin_to_stdout ASSERTS=1 X_VAL=2 SEED=42

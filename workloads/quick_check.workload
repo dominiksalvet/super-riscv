@@ -28,6 +28,7 @@ build_tests     build_test TEST_GROUP=simple_libc TEST_NAME=line_parser
 build_tests     build_test TEST_GROUP=simple_libc TEST_NAME=linked_list
 build_tests     build_test TEST_GROUP=simple_libc TEST_NAME=side_angle_side
 build_tests     build_test TEST_GROUP=simple_libc TEST_NAME=stdin_test
+build_tests     build_test TEST_GROUP=simple_libc TEST_NAME=stdin_to_stdout
 run_tests       sim TEST_GROUP=simple_asm TEST_NAME=all_inst ASSERTS=1
 run_tests       sim TEST_GROUP=simple_asm TEST_NAME=array_sum ASSERTS=1
 run_tests       sim TEST_GROUP=simple_asm TEST_NAME=array_sum_fast ASSERTS=1
@@ -56,3 +57,4 @@ run_tests       sim TEST_GROUP=simple_libc TEST_NAME=line_parser ASSERTS=1
 run_tests       sim TEST_GROUP=simple_libc TEST_NAME=linked_list ASSERTS=1
 run_tests       sim TEST_GROUP=simple_libc TEST_NAME=side_angle_side ASSERTS=1
 run_tests       sim TEST_GROUP=simple_libc TEST_NAME=stdin_test ASSERTS=1
+run_tests       sim TEST_GROUP=simple_libc TEST_NAME=stdin_to_stdout ASSERTS=1
