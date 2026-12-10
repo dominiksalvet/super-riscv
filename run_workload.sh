@@ -34,6 +34,11 @@ init_env() {
     readonly WORKLOAD_NAME="${1:-quick_check}"
     readonly WORKLOAD_PATH="$WORKLOADS_DIR/${WORKLOAD_NAME}.workload"
 
+    if [[ "/$WORKLOAD_NAME/" == */../* ]]; then
+        echo "ERROR: Workload name must not contain '..' components!" >&2
+        return 1
+    fi
+
     OUT_DIR="$(make api_get_out_dir)" || return
     readonly OUT_DIR
     readonly OUT_WORKLOAD_DIR="$OUT_DIR/workloads/$WORKLOAD_NAME"
