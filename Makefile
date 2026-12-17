@@ -261,7 +261,7 @@ sim: $(SIM_PREREQ) | $(SIM_OUT_DIR)
 # when generating debug info, simulation is allowed to fail
 debug: $(DEBUG_PREREQ) | $(SIM_OUT_DIR)
 	$(RV_SIZE) -G $(TEST_PREFIX)
-	rm -f $(RET_VAL_FILE)
+	rm -f '$(RET_VAL_FILE)'
 	-$(EXEC_RECIPE) +waves +waves+file=$(WAVES_FILE) +trace +trace+file=$(TRACE_FILE)
 	test -f $(RET_VAL_FILE)
 
@@ -280,10 +280,10 @@ print_test_names:
 	@$(MAKE) -C $(TESTS_DIR)/$(TEST_GROUP) --no-print-directory $@
 
 clean:
-	if [ -d $(OUT_DIR) ]; then rm -r $(OUT_DIR); fi
+	if [ -d '$(OUT_DIR)' ]; then rm -r '$(OUT_DIR)'; fi
 
 clean_tests:
-	if [ -d $(OUT_TESTS_DIR) ]; then rm -r $(OUT_TESTS_DIR); fi
+	if [ -d '$(OUT_TESTS_DIR)' ]; then rm -r '$(OUT_TESTS_DIR)'; fi
 
 help:
 	$(info $(HELP_MSG))
