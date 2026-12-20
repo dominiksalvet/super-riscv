@@ -131,6 +131,8 @@ initial begin : sim_init
     string  exec_trace_path;
     string  ret_val_path;
 
+    $display("[SIM_START]");
+
     // argument processing
     if ($value$plusargs("max+cycles=%s", max_cycles_arg)) begin
         $sscanf(max_cycles_arg, "%d", max_cycles);
@@ -258,6 +260,8 @@ final begin : finish_sim
 
     if (exec_trace_fd != 0)
         $fclose(exec_trace_fd);
+
+    $display("[SIM_END]");
 end
 
 endmodule
