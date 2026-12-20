@@ -78,6 +78,7 @@ int main(int argc, char** argv)
 
     Verilated::commandArgs(argc, argv);
     Verilated::traceEverOn(waves);
+    Verilated::fatalOnError(false); // prevent assertions to call abort
     unique_ptr<Vtb> tb(new Vtb); // testbench instance
 
     unique_ptr<VerilatedFstC> waves_fp;
@@ -120,5 +121,5 @@ int main(int argc, char** argv)
 
     std::cout << "[SIM_END]" << std::endl;
 
-    return 0;
+    return Verilated::gotError();
 }
