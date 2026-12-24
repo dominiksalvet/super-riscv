@@ -119,19 +119,28 @@ parameter STDIN_FD = 32'h80000000; // might not work on some simulators (need ma
 
 // simulation control variables
 longint cycles = 0;
-longint max_cycles;
+longint max_cycles = 0;
 bit     exec_trace_enabled = 0;
 integer exec_trace_fd = 0;
 integer ret_val_fd = 0;
 
 initial begin : sim_init
+    string  max_cycles_arg;
     string  mem_image_path;
     integer mem_image_fd;
     string  exec_trace_path;
     string  ret_val_path;
 
+    $display("[SIM_START]");
+
     // argument processing
-    if (!$value$plusargs("max+cycles=%d", max_cycles))
+    if ($value$plusargs("max+cycles=%s", max_cycles_arg)) begin
+        $sscanf(max_cycles_arg, "%d", max_cycles);
+
+        // prevent silent convert of invalid string to no timeout (zero)
+        if (max_cycles == 0 && max_cycles_arg != "0")
+            $fatal(1, "Invalid +max+cycles argument '%s'. Use '0' explicitly instead.", max_cycles_arg);
+    end else
         max_cycles = DEFAULT_MAX_CYCLES;
 
     if (!$value$plusargs("test+path=%s", mem_image_path))
@@ -251,6 +260,8 @@ final begin : finish_sim
 
     if (exec_trace_fd != 0)
         $fclose(exec_trace_fd);
+
+    $display("[SIM_END]");
 end
 
 endmodule
