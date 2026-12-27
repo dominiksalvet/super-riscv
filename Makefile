@@ -160,10 +160,14 @@ ifdef TEST_LDFLAGS
 endif
 
 ifdef TEST_CONFIG_RAW
+    ifneq ($(findstring ',$(TEST_CONFIG_RAW)),)
+        $(error Test build flags must not contain single quotes)
+    endif
+
     TEST_CONFIG := $(shell printf '%s' '$(TEST_CONFIG_RAW)' | tr -cd 'A-Za-z0-9-' | cut -c1-240)
 
     ifndef TEST_CONFIG
-        $(error Invalid test flags)
+        $(error Invalid test build flags)
     endif
 else
     TEST_CONFIG := default_build
