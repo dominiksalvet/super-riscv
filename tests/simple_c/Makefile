@@ -1,6 +1,6 @@
 #
 #   Super RISC-V - superscalar dual-issue RISC-V processor
-#   Copyright (C) 2025 Dominik Salvet
+#   Copyright (C) 2025-2026 Dominik Salvet
 #
 #   This program is free software: you can redistribute it and/or modify
 #   it under the terms of the GNU General Public License as published by
@@ -18,9 +18,12 @@
 
 # WARNING: this makefile is not intended to be used by end user
 
-# EXTRA_CFLAGS = -g
-CFLAGS = $(RV_GCC_FLAGS) $(EXTRA_CFLAGS)
+# useful CFLAGS: -g
+CFLAGS = $(COMMON_TEST_CFLAGS)
+CFLAGS += $(TEST_CFLAGS)
+
 LDFLAGS = -Wl,--defsym=__heap_size=0
+LDFLAGS += $(TEST_LDFLAGS)
 
 build: $(TEST_BUILD_DIR)/$(TEST_NAME)
 
